@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nero-rlt"
+version = "0.1.0"
+description = "RL-Token + residual online actor-critic extension for real NERO arms on top of NeroStack"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "nero-stack>=0.1.0",
+    "numpy>=1.23",
+    "pillow>=10",
+    "msgpack>=1.0",
+    "websockets>=12",
+]
+
+[project.optional-dependencies]
+server = [
+    "torch>=2.4",
+    "einops>=0.7",
+]
+data = [
+    "pyarrow>=15",
+    "av",
+]
+test = [
+    "pytest>=7",
+    "pytest-timeout",
+]
+
+[project.scripts]
+nero-rlt = "nero_rlt.rlt_run:main"
+nero-rlt-collect = "nero_rlt.collect:main"
+nero-rlt-import = "nero_rlt.import_runrecord:main"
+
+[tool.setuptools]
+license-files = ["LICENSE", "NOTICE"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nero_rlt*"]
+exclude = ["tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,17 @@
+SO-101 pi0.5 RLT
+Copyright 2026 SO-101 pi0.5 RLT contributors
+
+The image-prefix extraction in openpi_runtime.py adapts the prefix embedding
+and attention mechanics of OpenPI (Physical Intelligence), licensed under
+the Apache License, Version 2.0:
+https://github.com/Physical-Intelligence/openpi
+
+Conceptual reference: Reinforcement Learning with a VLA Teacher (RLT),
+Physical Intelligence: https://www.pi.website/research/rlt
+
+LeRobot is an external hardware/data integration dependency:
+https://github.com/huggingface/lerobot
+
+This is an independent implementation. No affiliation or endorsement is implied.
+The residual parameterization, phase split, operator interface, and replay
+engineering are implementation choices, not a claim of exact paper reproduction.
